@@ -2,12 +2,12 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>扫码器</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>冰蓝扫码器</title>
   <!-- Google Fonts & Font Awesome 6 -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <!-- HTML5 QR Code 库 (稳定版) -->
+  <!-- HTML5 QR Code 库 -->
   <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
     * {
@@ -18,182 +18,215 @@
 
     body {
       font-family: 'Inter', 'Segoe UI', 'Microsoft YaHei', sans-serif;
-      background: linear-gradient(145deg, #e0f2e9 0%, #c8e6df 100%);
+      background: linear-gradient(145deg, #d4eaff 0%, #b3d9ff 100%);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 2rem 1.5rem;
       position: relative;
+      color: #0b2b4a;
     }
 
+    /* 清凉极光浮动光晕 */
     body::before {
       content: '';
       position: fixed;
-      top: -20%;
-      left: -10%;
-      width: 80%;
-      height: 80%;
-      background: radial-gradient(circle, rgba(165, 214, 167, 0.4) 0%, rgba(200, 230, 201, 0) 70%);
+      top: -15%;
+      left: -5%;
+      width: 85%;
+      height: 85%;
+      background: radial-gradient(circle at 20% 30%, rgba(0, 180, 255, 0.25) 0%, rgba(100, 210, 255, 0.05) 60%, transparent 80%);
       border-radius: 50%;
       z-index: 0;
       pointer-events: none;
+      filter: blur(35px);
+      animation: floatGlow 14s infinite alternate ease-in-out;
     }
 
     body::after {
       content: '';
       position: fixed;
-      bottom: -15%;
-      right: -10%;
-      width: 70%;
-      height: 70%;
-      background: radial-gradient(circle, rgba(129, 199, 132, 0.3) 0%, rgba(200, 230, 201, 0) 70%);
+      bottom: -10%;
+      right: -5%;
+      width: 75%;
+      height: 75%;
+      background: radial-gradient(circle at 80% 80%, rgba(70, 150, 255, 0.25) 0%, rgba(0, 200, 255, 0.08) 50%, transparent 80%);
       border-radius: 50%;
       z-index: 0;
       pointer-events: none;
+      filter: blur(40px);
+      animation: floatGlow 16s infinite alternate-reverse ease-in-out;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+      100% { transform: translate(-3%, 2%) scale(1.05); opacity: 0.85; }
     }
 
     .scanner-card {
-      position: relative;  /* 为返回按钮的绝对定位提供参考 */
-      z-index: 2;
+      position: relative;
+      z-index: 10;
       max-width: 700px;
       width: 100%;
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(14px);
-      border-radius: 2.5rem;
-      box-shadow: 0 25px 45px -12px rgba(0, 32, 0, 0.25), 0 2px 8px rgba(0, 0, 0, 0.02);
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border-radius: 3rem;
+      box-shadow: 0 30px 50px -20px rgba(0, 70, 150, 0.3),
+                  0 4px 12px rgba(0, 20, 60, 0.08),
+                  inset 0 1px 2px rgba(255, 255, 255, 0.6);
       padding: 2rem 1.8rem 2.2rem;
-      transition: transform 0.2s ease, box-shadow 0.3s ease;
-      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.4, 1), box-shadow 0.4s ease;
+      border: 1px solid rgba(140, 210, 255, 0.4);
     }
 
     .scanner-card:hover {
-      box-shadow: 0 30px 50px -18px rgba(40, 90, 40, 0.3);
-      transform: translateY(-3px);
+      box-shadow: 0 40px 60px -22px #0077be60, 0 8px 20px -6px #1e3a8a30, inset 0 0 0 1px rgba(255,255,255,0.5);
+      transform: translateY(-6px);
     }
 
-    /* 返回按钮样式：小巧，位于卡片左上角 */
+    /* 返回按钮 — 冰晶小标 */
     .back-home {
       position: absolute;
       top: 1rem;
       left: 1rem;
-      z-index: 10;
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(4px);
-      border-radius: 2rem;
-      padding: 0.35rem 0.8rem;
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: #2e5c2a;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 2.5rem;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #075a8b;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      border: 1px solid rgba(60, 100, 50, 0.25);
+      gap: 0.5rem;
+      border: 1px solid rgba(70, 170, 255, 0.4);
       transition: all 0.2s ease;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+      box-shadow: 0 2px 6px rgba(0,70,140,0.1);
+      letter-spacing: 0.2px;
     }
+
     .back-home i {
-      font-size: 0.7rem;
+      font-size: 0.8rem;
+      color: #0a5f9e;
     }
+
     .back-home:hover {
       background: white;
-      border-color: #2e7d32;
-      transform: translateX(-2px);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      border-color: #3b9eff;
+      transform: translateX(-3px);
+      box-shadow: 0 6px 14px rgba(0,110,200,0.15);
+      color: #02457a;
     }
 
     .icon-wrapper {
-      background: linear-gradient(135deg, #2e7d32, #1b5e20);
-      width: 80px;
-      height: 80px;
-      margin: 0 auto 1rem;
+      background: linear-gradient(145deg, #0a4c7e, #1e6ab3);
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 1.2rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 2rem;
-      box-shadow: 0 12px 18px -8px rgba(30, 70, 30, 0.3);
+      border-radius: 2.2rem;
+      box-shadow: 0 18px 24px -12px #0a3a60, 0 2px 6px rgba(0,0,0,0.05), inset 0 2px 4px rgba(255,255,255,0.3);
+      border: 1px solid rgba(255,255,255,0.3);
     }
 
     .icon-wrapper i {
-      font-size: 3.2rem;
-      color: white;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+      font-size: 3.5rem;
+      color: #e1f3ff;
+      filter: drop-shadow(0 4px 6px #002b4e40);
+      text-shadow: 0 2px 8px rgba(0,120,255,0.6);
     }
 
     h1 {
-      font-size: 2rem;
+      font-size: 2.1rem;
       font-weight: 700;
-      background: linear-gradient(120deg, #1f4f2b, #2e7d32);
+      background: linear-gradient(135deg, #035c8f, #1e88e5, #26c6da);
       background-clip: text;
       -webkit-background-clip: text;
       color: transparent;
-      letter-spacing: -0.3px;
-      margin-bottom: 0.3rem;
+      letter-spacing: -0.4px;
+      margin-bottom: 0.4rem;
       text-align: center;
+      text-shadow: 0 2px 10px rgba(0,160,255,0.2);
     }
 
     .sub {
-      color: #4a6741;
+      color: #1a4e7a;
       font-weight: 500;
-      font-size: 0.9rem;
-      background: rgba(100, 140, 80, 0.15);
+      font-size: 0.95rem;
+      background: rgba(70, 160, 255, 0.12);
       display: inline-block;
-      padding: 0.25rem 1rem;
-      border-radius: 40px;
-      backdrop-filter: blur(2px);
+      padding: 0.35rem 1.4rem;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       margin-bottom: 1.8rem;
+      border: 0.5px solid rgba(100, 190, 255, 0.3);
+      box-shadow: inset 0 1px 4px white;
       text-align: center;
       width: auto;
       margin-left: auto;
       margin-right: auto;
     }
 
+    .sub i {
+      color: #0284c7;
+      margin-right: 4px;
+    }
+
     /* 扫描区域容器 */
     .scanner-container {
       margin: 1rem 0 1.2rem;
-      border-radius: 1.8rem;
+      border-radius: 2rem;
       overflow: hidden;
-      background: rgba(0, 0, 0, 0.1);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      background: rgba(0, 20, 40, 0.08);
+      box-shadow: 0 10px 20px -8px rgba(0, 70, 140, 0.2), inset 0 0 0 1px rgba(255,255,255,0.5);
       transition: all 0.2s;
+      backdrop-filter: blur(4px);
     }
 
     #qr-reader {
       width: 100%;
       border: none !important;
-      border-radius: 1.8rem;
+      border-radius: 2rem;
     }
 
-    /* 覆盖 html5-qrcode 默认样式，使其更美观 */
     #qr-reader video {
-      border-radius: 1.8rem;
+      border-radius: 2rem;
       width: 100%;
       object-fit: cover;
     }
 
     #qr-reader__scan_region {
-      background: #f0f7ea;
-      border-radius: 1.8rem;
+      background: #e6f2ff;
+      border-radius: 2rem;
     }
 
     .result-area {
-      background: rgba(70, 100, 60, 0.12);
-      backdrop-filter: blur(4px);
-      border-radius: 1.5rem;
-      padding: 1rem 1.2rem;
+      background: rgba(0, 140, 255, 0.08);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 1.2rem 1.4rem;
       margin-top: 1.5rem;
       word-break: break-all;
-      border: 1px solid rgba(70, 110, 60, 0.2);
+      border: 1px solid rgba(70, 170, 255, 0.3);
+      box-shadow: inset 0 1px 4px white;
     }
 
     .result-label {
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: #2a5a2a;
-      margin-bottom: 0.5rem;
+      color: #075a8b;
+      margin-bottom: 0.6rem;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -202,21 +235,22 @@
     .result-content {
       font-size: 1rem;
       font-weight: 500;
-      color: #1b4a1f;
+      color: #02457a;
       background: white;
-      padding: 0.8rem 1rem;
-      border-radius: 1.2rem;
-      border: 1px solid rgba(60, 90, 50, 0.2);
-      font-family: monospace;
+      padding: 0.9rem 1.2rem;
+      border-radius: 1.5rem;
+      border: 1px solid rgba(20, 130, 220, 0.25);
+      font-family: 'SF Mono', 'Menlo', monospace;
       overflow-x: auto;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
     }
 
     .action-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 1.2rem;
       justify-content: center;
-      margin: 1.5rem 0 0.5rem;
+      margin: 1.8rem 0 0.5rem;
     }
 
     .btn {
@@ -226,319 +260,303 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 0.85rem 1.5rem;
-      font-size: 1rem;
+      padding: 0.95rem 1.8rem;
+      font-size: 1.05rem;
       font-weight: 600;
       border: none;
       border-radius: 60px;
       cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-      background: white;
-      color: #2e5c2a;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+      transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #075a8b;
+      box-shadow: 0 6px 14px rgba(0, 60, 120, 0.08), inset 0 1px 0 #ffffffcc;
+      letter-spacing: 0.2px;
+      border: 1px solid rgba(70, 170, 255, 0.3);
     }
 
     .btn-primary {
-      background: linear-gradient(105deg, #2e7d32, #1f5e23);
+      background: linear-gradient(115deg, #0a5f9e, #1a73c4);
       color: white;
-      box-shadow: 0 8px 18px -6px #1f5e2360;
-      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 14px 22px -10px #0a4c7e, 0 1px 0 inset #7ac4ff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
     }
 
     .btn-primary:hover {
-      background: linear-gradient(105deg, #1f5e23, #154f19);
-      transform: scale(1.02);
-      box-shadow: 0 12px 20px -10px #1b4e1f;
+      background: linear-gradient(115deg, #0e6bb3, #1f85d5);
+      transform: scale(1.02) translateY(-2px);
+      box-shadow: 0 22px 28px -16px #005a9c, 0 0 0 2px rgba(0, 180, 255, 0.2);
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(60, 100, 50, 0.3);
-      color: #1e4a2a;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(40, 140, 255, 0.45);
+      color: #065282;
     }
 
     .btn-secondary:hover {
-      background: white;
-      border-color: #2e7d32;
-      transform: scale(1.02);
-      box-shadow: 0 8px 16px -8px rgba(30, 80, 30, 0.2);
-    }
-
-    .btn-danger {
-      background: rgba(200, 70, 70, 0.15);
-      border: 1px solid rgba(200, 70, 70, 0.3);
-      color: #aa3e3e;
-    }
-
-    .btn-danger:hover {
-      background: #e57373;
-      color: white;
-      border-color: #e57373;
+      background: rgba(255, 255, 255, 0.95);
+      border-color: #3b9eff;
+      transform: scale(1.02) translateY(-2px);
+      box-shadow: 0 18px 24px -14px #1a6ab0, 0 0 0 3px rgba(0, 150, 255, 0.1);
     }
 
     .btn:active {
       transform: scale(0.97);
     }
 
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(46, 125, 50, 0.2);
-      padding: 0.3rem 0.8rem;
-      border-radius: 40px;
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: #1e5e2a;
-      margin-top: 0.8rem;
+    .btn:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+      filter: grayscale(0.3);
     }
 
     .footer-note {
-      margin-top: 1.5rem;
+      margin-top: 1.8rem;
       text-align: center;
-      font-size: 0.7rem;
-      color: #5a7c50;
+      font-size: 0.75rem;
+      color: #1f5985;
       display: flex;
       justify-content: center;
-      gap: 1rem;
+      gap: 1.2rem;
       flex-wrap: wrap;
+      font-weight: 500;
+    }
+
+    .footer-note span {
+      background: rgba(0, 140, 255, 0.08);
+      padding: 0.25rem 1rem;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      border: 0.5px solid rgba(70, 160, 255, 0.2);
+    }
+
+    /* 雪花装饰 */
+    .snowflake-deco {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.2);
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
     }
 
     @media (max-width: 560px) {
       .scanner-card {
-        padding: 1.5rem;
+        padding: 1.8rem 1.2rem 2rem;
+        border-radius: 2.2rem;
       }
       .btn {
-        min-width: 110px;
-        padding: 0.7rem 1rem;
-        font-size: 0.9rem;
+        min-width: 120px;
+        padding: 0.8rem 1.2rem;
+        font-size: 0.95rem;
       }
       .icon-wrapper {
-        width: 65px;
-        height: 65px;
+        width: 70px;
+        height: 70px;
       }
       .icon-wrapper i {
-        font-size: 2.5rem;
+        font-size: 2.8rem;
       }
       h1 {
-        font-size: 1.6rem;
+        font-size: 1.8rem;
       }
       .back-home {
-        top: 0.7rem;
-        left: 0.7rem;
-        padding: 0.25rem 0.6rem;
-        font-size: 0.7rem;
+        top: 0.6rem;
+        left: 0.6rem;
+        padding: 0.3rem 0.8rem;
       }
+    }
+
+    @media (max-width: 400px) {
+      .btn {
+        min-width: 110px;
+      }
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid #3b9eff;
+      outline-offset: 3px;
     }
   </style>
 </head>
 <body>
-<div class="scanner-card">
-  <!-- 左上角返回按钮，链接到指定地址，点击后当前页面被新页面替换 -->
-  <a href="https://yuzhe-yang80.github.io/333/" class="back-home" target="_self">
-    <i class="fas fa-arrow-left"></i> 返回
-  </a>
+  <!-- 纯装饰冰晶 -->
+  <div class="snowflake-deco" style="top: 8%; left: 5%; font-size: 2rem; opacity: 0.25;">❄️</div>
+  <div class="snowflake-deco" style="bottom: 15%; right: 10%; font-size: 2.4rem; opacity: 0.2;">❄️</div>
 
-  <div class="icon-wrapper">
-    <i class="fas fa-camera-retro"></i>
-  </div>
-  <h1>二维码扫描器</h1>
-  <div class="sub">
-    <i class="fas fa-qrcode"></i> 调用摄像头 · 实时识别
-  </div>
+  <div class="scanner-card">
+    <!-- 左上角返回按钮（链接不变） -->
+    <a href="https://yuzhe-yang80.github.io/333/" class="back-home" target="_self">
+      <i class="fas fa-arrow-left"></i> 返回
+    </a>
 
-  <!-- 扫描区域将动态渲染在此 -->
-  <div class="scanner-container" id="reader-container">
-    <div id="qr-reader"></div>
-  </div>
-
-  <!-- 结果展示区 -->
-  <div class="result-area">
-    <div class="result-label">
-      <i class="fas fa-clipboard-list"></i> 扫描结果
+    <div class="icon-wrapper">
+      <i class="fas fa-camera-retro"></i>
     </div>
-    <div class="result-content" id="scan-result">
-      等待扫描...
+    <h1>二维码扫描器</h1>
+    <div class="sub">
+      <i class="fas fa-qrcode"></i> 调用摄像头 · 实时识别
+    </div>
+
+    <!-- 扫描区域 -->
+    <div class="scanner-container" id="reader-container">
+      <div id="qr-reader"></div>
+    </div>
+
+    <!-- 结果展示区 -->
+    <div class="result-area">
+      <div class="result-label">
+        <i class="fas fa-clipboard-list"></i> 扫描结果
+      </div>
+      <div class="result-content" id="scan-result">
+        等待扫描...
+      </div>
+    </div>
+
+    <div class="action-group">
+      <button class="btn btn-primary" id="start-scan-btn">
+        <i class="fas fa-play"></i> 开始扫描
+      </button>
+      <button class="btn btn-secondary" id="stop-scan-btn">
+        <i class="fas fa-stop"></i> 停止扫描
+      </button>
+    </div>
+
+    <div class="footer-note">
+      <span><i class="fas fa-info-circle"></i> 请允许摄像头权限</span>
+      <span><i class="fas fa-mobile-alt"></i> 支持移动端 & PC</span>
+      <span><i class="fas fa-snowflake"></i> 冰蓝 · 纯净</span>
     </div>
   </div>
 
-  <div class="action-group">
-    <button class="btn btn-primary" id="start-scan-btn">
-      <i class="fas fa-play"></i> 开始扫描
-    </button>
-    <button class="btn btn-secondary" id="stop-scan-btn">
-      <i class="fas fa-stop"></i> 停止扫描
-    </button>
-  </div>
+  <script>
+    (function(){
+      console.log('❄️🌊 冰蓝扫码器 · 摄像头扫描 | 返回链接指向 333');
+      console.log('%c💧 清凉新奇 · 玻璃态 · 极光蓝', 'background: #0a4c7e; color: #b3e4ff; padding: 2px 8px; border-radius: 20px;');
+    })();
 
-  <div class="footer-note">
-    <span><i class="fas fa-info-circle"></i> 请允许摄像头权限</span>
-    <span><i class="fas fa-mobile-alt"></i> 支持移动端 & PC</span>
-    <span><i class="fas fa-leaf"></i> 绿色 · 纯净</span>
-  </div>
-</div>
-
-<script>
-  // 获取 DOM 元素
-  const startBtn = document.getElementById('start-scan-btn');
-  const stopBtn = document.getElementById('stop-scan-btn');
-  const resultDiv = document.getElementById('scan-result');
-  
-  let html5QrCode = null;
-  let isScanning = false;
-
-  // 初始化扫描器对象 (但不启动)
-  function initScanner() {
-    if (html5QrCode) {
-      // 如果已存在，先清理
-      try {
-        html5QrCode.clear();
-      } catch(e) {}
-    }
-    html5QrCode = new Html5Qrcode("qr-reader");
-  }
-
-  // 开始扫描
-  async function startScanning() {
-    if (isScanning) {
-      resultDiv.innerHTML = '<span style="color:#b34e4e;"><i class="fas fa-exclamation-triangle"></i> 扫描已在运行中</span>';
-      return;
-    }
+    const startBtn = document.getElementById('start-scan-btn');
+    const stopBtn = document.getElementById('stop-scan-btn');
+    const resultDiv = document.getElementById('scan-result');
     
-    if (!html5QrCode) {
-      initScanner();
-    }
-    
-    // 配置：使用后置摄像头（环境），更通用
-    const config = {
-      fps: 10,                    // 每秒扫描帧数
-      qrbox: { width: 250, height: 250 },  // 扫描区域框大小
-      aspectRatio: 1.0,
-      showTorchButtonIfSupported: true,
-    };
-    
-    // 可选：优先使用后置摄像头，如果失败则使用默认摄像头
-    let cameraId = null;
-    try {
-      // 获取可用摄像头列表，尽量选择环境摄像头（后置）
-      const devices = await Html5Qrcode.getCameras();
-      if (devices && devices.length) {
-        const backCamera = devices.find(device => device.label.toLowerCase().includes('back') || device.label.toLowerCase().includes('environment'));
-        if (backCamera) {
-          cameraId = backCamera.id;
-        } else {
-          cameraId = devices[0].id;
-        }
+    let html5QrCode = null;
+    let isScanning = false;
+
+    function initScanner() {
+      if (html5QrCode) {
+        try { html5QrCode.clear(); } catch(e) {}
       }
-    } catch (err) {
-      console.warn("获取摄像头列表失败，将使用默认摄像头", err);
+      html5QrCode = new Html5Qrcode("qr-reader");
     }
-    
-    try {
-      await html5QrCode.start(
-        cameraId ? { deviceId: { exact: cameraId } } : { facingMode: "environment" },
-        config,
-        (decodedText, decodedResult) => {
-          // 扫描成功回调
-          resultDiv.innerHTML = `
-            <i class="fas fa-check-circle" style="color:#2e7d32;"></i> 
-            <span style="word-break:break-all;">${escapeHtml(decodedText)}</span>
-          `;
-          // 可选：自动停止扫描（为了避免连续扫描，可根据需求决定是否停止）
-          // 这里不自动停止，让用户手动停止，以便连续扫描不同二维码
-          // 但为了体验，可以震动一下或者发出提示（仅视觉）
-          // 添加一个临时的高亮效果
-          const resultArea = document.querySelector('.result-area');
-          resultArea.style.transition = '0.1s';
-          resultArea.style.backgroundColor = 'rgba(70, 130, 70, 0.2)';
-          setTimeout(() => {
-            resultArea.style.backgroundColor = '';
-          }, 200);
-        },
-        (errorMessage) => {
-          // 扫描错误回调（通常是帧中没有识别到二维码，不处理，避免刷屏）
-          // console.log(errorMessage);
+
+    async function startScanning() {
+      if (isScanning) {
+        resultDiv.innerHTML = '<span style="color:#b34e4e;"><i class="fas fa-exclamation-triangle"></i> 扫描已在运行中</span>';
+        return;
+      }
+      
+      if (!html5QrCode) initScanner();
+      
+      const config = {
+        fps: 10,
+        qrbox: { width: 250, height: 250 },
+        aspectRatio: 1.0,
+        showTorchButtonIfSupported: true,
+      };
+      
+      let cameraId = null;
+      try {
+        const devices = await Html5Qrcode.getCameras();
+        if (devices && devices.length) {
+          const backCamera = devices.find(device => 
+            device.label.toLowerCase().includes('back') || 
+            device.label.toLowerCase().includes('environment')
+          );
+          cameraId = backCamera ? backCamera.id : devices[0].id;
         }
-      ).then(() => {
-        isScanning = true;
-        resultDiv.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> 扫描已启动，对准二维码...';
-        startBtn.disabled = true;
-        startBtn.style.opacity = '0.6';
-        stopBtn.disabled = false;
-        stopBtn.style.opacity = '1';
-      }).catch(err => {
-        console.error("启动失败:", err);
-        resultDiv.innerHTML = `<span style="color:#b34e4e;"><i class="fas fa-times-circle"></i> 启动失败: ${err.message || '请确保摄像头可用并授予权限'}</span>`;
+      } catch (err) {
+        console.warn("获取摄像头列表失败，使用默认", err);
+      }
+      
+      try {
+        await html5QrCode.start(
+          cameraId ? { deviceId: { exact: cameraId } } : { facingMode: "environment" },
+          config,
+          (decodedText) => {
+            resultDiv.innerHTML = `
+              <i class="fas fa-check-circle" style="color:#1e88e5;"></i> 
+              <span style="word-break:break-all;">${escapeHtml(decodedText)}</span>
+            `;
+            const resultArea = document.querySelector('.result-area');
+            resultArea.style.transition = '0.15s';
+            resultArea.style.backgroundColor = 'rgba(30, 136, 229, 0.15)';
+            setTimeout(() => resultArea.style.backgroundColor = '', 200);
+          },
+          () => {}
+        ).then(() => {
+          isScanning = true;
+          resultDiv.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> 扫描已启动，对准二维码...';
+          startBtn.disabled = true;
+          stopBtn.disabled = false;
+        }).catch(err => {
+          console.error("启动失败:", err);
+          resultDiv.innerHTML = `<span style="color:#b34e4e;"><i class="fas fa-times-circle"></i> 启动失败: ${err.message || '请确保摄像头可用并授予权限'}</span>`;
+          isScanning = false;
+          startBtn.disabled = false;
+        });
+      } catch (err) {
+        console.error(err);
+        resultDiv.innerHTML = `<span style="color:#b34e4e;"><i class="fas fa-times-circle"></i> 无法启动摄像头: ${err.message || '未知错误'}</span>`;
         isScanning = false;
         startBtn.disabled = false;
-        startBtn.style.opacity = '1';
+      }
+    }
+
+    async function stopScanning() {
+      if (!html5QrCode || !isScanning) {
+        resultDiv.innerHTML = '<span style="color:#b34e4e;">扫描器未运行，无需停止</span>';
+        return;
+      }
+      try {
+        await html5QrCode.stop();
+        isScanning = false;
+        resultDiv.innerHTML = '<i class="fas fa-stop-circle"></i> 扫描已停止，可重新开始';
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+      } catch (err) {
+        console.error("停止失败:", err);
+        resultDiv.innerHTML = `<span style="color:#b34e4e;">停止失败: ${err.message}</span>`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        return m;
       });
-    } catch (err) {
-      console.error(err);
-      resultDiv.innerHTML = `<span style="color:#b34e4e;"><i class="fas fa-times-circle"></i> 无法启动摄像头: ${err.message || '未知错误'}</span>`;
-      isScanning = false;
-      startBtn.disabled = false;
-      startBtn.style.opacity = '1';
     }
-  }
 
-  // 停止扫描
-  async function stopScanning() {
-    if (!html5QrCode || !isScanning) {
-      resultDiv.innerHTML = '<span style="color:#b34e4e;">扫描器未运行，无需停止</span>';
-      return;
-    }
-    try {
-      await html5QrCode.stop();
-      isScanning = false;
-      resultDiv.innerHTML = '<i class="fas fa-stop-circle"></i> 扫描已停止，可重新开始';
-      startBtn.disabled = false;
-      startBtn.style.opacity = '1';
-      stopBtn.disabled = true;
-      stopBtn.style.opacity = '0.6';
-    } catch (err) {
-      console.error("停止失败:", err);
-      resultDiv.innerHTML = `<span style="color:#b34e4e;">停止失败: ${err.message}</span>`;
-    }
-  }
-
-  // 辅助函数：防止XSS
-  function escapeHtml(str) {
-    return str.replace(/[&<>]/g, function(m) {
-      if (m === '&') return '&amp;';
-      if (m === '<') return '&lt;';
-      if (m === '>') return '&gt;';
-      return m;
-    }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
-      return c;
+    window.addEventListener('beforeunload', () => {
+      if (html5QrCode && isScanning) {
+        html5QrCode.stop().catch(e => console.warn);
+      }
     });
-  }
 
-  // 页面卸载时释放摄像头
-  window.addEventListener('beforeunload', () => {
-    if (html5QrCode && isScanning) {
-      html5QrCode.stop().catch(e => console.warn);
+    startBtn.addEventListener('click', startScanning);
+    stopBtn.addEventListener('click', stopScanning);
+    
+    initScanner();
+    stopBtn.disabled = true;
+    startBtn.disabled = false;
+    
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      resultDiv.innerHTML = '<span style="color:#b34e4e;"><i class="fas fa-exclamation-triangle"></i> 您的浏览器不支持摄像头访问，请使用现代浏览器。</span>';
+      startBtn.disabled = true;
     }
-  });
-
-  // 绑定按钮事件
-  startBtn.addEventListener('click', startScanning);
-  stopBtn.addEventListener('click', stopScanning);
-  
-  // 初始化扫描器实例（不启动）
-  initScanner();
-  // 初始状态停止按钮不可用
-  stopBtn.disabled = true;
-  stopBtn.style.opacity = '0.6';
-  startBtn.disabled = false;
-  
-  // 额外添加一个友好的提示：如果浏览器不支持，给予提示
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    resultDiv.innerHTML = '<span style="color:#b34e4e;"><i class="fas fa-exclamation-triangle"></i> 您的浏览器不支持摄像头访问，请使用现代浏览器（Chrome/Edge/Safari）。</span>';
-    startBtn.disabled = true;
-  }
-  
-  console.log('✅ 二维码扫描器已就绪，点击「开始扫描」调用摄像头');
-</script>
+  </script>
 </body>
 </html>
